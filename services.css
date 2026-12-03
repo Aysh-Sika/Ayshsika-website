@@ -1,0 +1,49 @@
+:root{--bg:#070722;--card:rgba(255,255,255,.05);--line:rgba(255,255,255,.12);--cyan:#38C8FF;--violet:#8A4DFF;--magenta:#FF2DF7;--text:#fff;--muted:#b9b6d6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Manrope',system-ui,sans-serif;color:var(--text);min-height:100vh;
+background:radial-gradient(1200px 600px at 80% -10%,#2a1066 0%,transparent 60%),radial-gradient(900px 500px at -10% 40%,#0b2a6b 0%,transparent 55%),var(--bg)}
+a{color:inherit;text-decoration:none}
+.grad{background:linear-gradient(90deg,var(--cyan),var(--violet),var(--magenta));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* header */
+.nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:28px;padding:10px 5vw;background:rgba(7,7,34,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{height:84px;width:auto;display:block}
+.brand span{font-family:'Cormorant Garamond',serif;font-size:2rem;letter-spacing:.18em}
+.nav nav{display:flex;gap:26px;margin-left:auto}
+.nav nav a{color:var(--muted);transition:.2s}
+.nav nav a:hover,.nav nav a.on{color:var(--cyan)}
+.cur{width:64px;height:64px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);font:600 .78rem 'Manrope',sans-serif;line-height:1.1;cursor:pointer;transition:.2s}
+.cur:hover{border-color:var(--cyan)}
+.order{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;text-align:center;font-weight:600;background:linear-gradient(135deg,var(--cyan),var(--violet),var(--magenta));box-shadow:0 8px 30px rgba(138,77,255,.4)}
+
+/* page */
+main{max-width:1200px;margin:0 auto;padding:60px 5vw 90px}
+.crumb{color:var(--muted);font-size:.9rem;margin-bottom:14px}
+.crumb a:hover{color:var(--cyan)}
+h1{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(3rem,7vw,6rem);line-height:1.02}
+.tag{color:var(--muted);font-size:1.15rem;max-width:640px;margin:18px 0 48px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:22px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;transition:.25s}
+.card:hover{border-color:rgba(138,77,255,.6);transform:translateY(-3px)}
+.card h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.8rem}
+.card p{color:var(--muted);margin:6px 0 14px;font-size:.95rem}
+.from{font-size:.9rem;color:var(--muted)}
+.from b{font-size:1.1rem}
+.view{margin-top:16px;width:100%;padding:12px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text);font:600 .95rem 'Manrope',sans-serif;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:.2s}
+.view:hover,.view[aria-expanded=true]{border-color:var(--cyan);color:var(--cyan)}
+.view i{font-style:normal;transition:transform .25s}
+.view[aria-expanded=true] i{transform:rotate(180deg)}
+.prices{list-style:none;margin-top:14px;border-top:1px solid var(--line)}
+.prices li{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px dashed var(--line)}
+.prices small{display:block;color:var(--muted);font-size:.8rem;margin-top:2px}
+.price{white-space:nowrap;font-weight:700;color:var(--cyan)}
+.cta{display:inline-block;margin-top:18px;padding:10px 20px;border-radius:999px;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--magenta));font-weight:600;font-size:.9rem}
+.others{margin-top:70px}
+.others h3{font-family:'Cormorant Garamond',serif;font-size:1.8rem;margin-bottom:16px}
+.pills{display:flex;flex-wrap:wrap;gap:12px}
+.pills a{padding:10px 20px;border:1px solid var(--line);border-radius:999px;background:var(--card);transition:.2s}
+.pills a:hover{border-color:var(--cyan);color:var(--cyan)}
+.note{color:var(--muted);font-size:.85rem;margin-top:36px}
+@media(max-width:900px){.nav{flex-wrap:wrap;gap:12px}.nav nav{order:5;width:100%;margin:0;justify-content:space-between;gap:10px;font-size:.9rem}.brand img{height:60px}.brand span{font-size:1.4rem}.order{margin-left:auto}}
