@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<title>My Services | AYSHSIKA</title>
+<meta name="description" content="Graphic design, interior design, video editing, web development and UI/UX work by Ayshsika. See our projects and prices.">
+
+<style>
+/* ---------- MY SERVICES PAGE (self-contained) ---------- */
+.ms-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:18px 0}
+.ms-top a.back{text-decoration:none;color:inherit;font-weight:700}
+.ms-nav{display:flex;flex-wrap:wrap;gap:8px}
+.ms-nav a{text-decoration:none;color:inherit;padding:8px 14px;border-radius:999px;font-size:14px;border:1px solid rgba(128,128,128,.35);background:rgba(255,255,255,.05)}
+.ms-nav a:hover{border-color:#8A4DFF}
+
+.ms-sec{padding:50px 0;scroll-margin-top:20px}
+.ms-head{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between;margin-bottom:8px}
+.ms-price{display:inline-block;padding:8px 16px;border-radius:999px;font-weight:700;font-size:14px;border:1px solid rgba(138,77,255,.6);background:rgba(138,77,255,.12)}
+.ms-desc{max-width:700px;margin:6px 0 24px;opacity:.85}
+
+.ms-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.ms-card{margin:0;overflow:hidden;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(128,128,128,.25)}
+.ms-card img{display:block;width:100%;height:240px;object-fit:cover;background:rgba(128,128,128,.2);transition:transform .3s ease}
+.ms-card:hover img{transform:scale(1.04)}
+.ms-card figcaption{padding:12px 14px;font-size:15px}
+.ms-card figcaption small{display:block;opacity:.7;margin-top:2px}
+
+/* videos */
+.ms-grid.video{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.ms-card video,.ms-card iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+
+/* websites */
+.ms-card a.visit{display:inline-block;margin-top:8px;font-weight:700;color:inherit}
+
+.ms-cta-wrap{margin-top:48px;padding-bottom:6px}
+@media (max-width:600px){
+  .ms-card img{height:210px}
+  .ms-sec{padding:36px 0}
+}
+.ms-price .pr s{opacity:.6;margin:0 6px}.ms-price .pr b{font:inherit}
+</style>
+</head>
+<body data-page="my-services">
+<main class="wrap">
+
+<!-- TOP BAR -->
+<div class="ms-top">
+  <a class="back" href="index.html">&larr; Back to home</a>
+  <nav class="ms-nav" aria-label="Services">
+    <a href="#graphic">Graphic Design</a>
+    <a href="#interior">Interior Design</a>
+    <a href="#video">Video Editing</a>
+    <a href="#web">Web Development</a>
+    <a href="#uiux">UI/UX Design</a>
+  </nav>
+</div>
+
+<!-- INTRO -->
+<section class="ms-sec" style="padding-top:20px">
+  <p class="kick">MY SERVICES</p>
+  <h1 style="margin:0">Our work, <span class="grad">service by service</span></h1>
+  <p class="tag">Pick a service to see real projects and starting prices.</p>
+</section>
+
+
+<!-- =========================================================
+     1. GRAPHIC DESIGN
+     Images: images/graphic1.jpg ... images/graphic6.jpg
+     More images vendumna oru <figure> block-a copy panni paste pannunga
+========================================================== -->
+<section id="graphic" class="ms-sec">
+  <div class="ms-head">
+    <div>
+      <p class="kick">GRAPHIC DESIGN</p>
+      <h2>Logos, posters &amp; <span class="grad">invitations</span></h2>
+    </div>
+    <span class="ms-price" data-p="graphic">Starting from Rs. 1,500</span><!-- PRICE-A INGA MAATHUNGA -->
+  </div>
+  <p class="ms-desc">Logos, posters, wedding invitations, flyers and social media designs made to look premium.</p>
+
+  <div class="ms-grid">
+    <figure class="ms-card"><img src="images/graphic1.jpg" alt="Zyro Graphics logo design" loading="lazy"><figcaption>Logo Design</figcaption></figure>
+    <figure class="ms-card"><img src="images/graphic2.jpg" alt="Wedding invitation design" loading="lazy"><figcaption>Wedding Invitation</figcaption></figure>
+    <figure class="ms-card"><img src="images/graphic3.jpg" alt="Baby shower welcome invitation design" loading="lazy"><figcaption>Baby Shower Invitation</figcaption></figure>
+    <figure class="ms-card"><img src="images/graphic4.jpg" alt="Burger restaurant promo flyer" loading="lazy"><figcaption>Restaurant Promo Flyer</figcaption></figure>
+    <figure class="ms-card"><img src="images/graphic5.jpg" alt="Restaurant menu flyer design" loading="lazy"><figcaption>Menu Flyer</figcaption></figure>
+    <figure class="ms-card"><img src="images/graphic6.jpg" alt="Education course levels and schedule poster" loading="lazy"><figcaption>Education Poster</figcaption></figure>
+  </div>
+
+  <div class="ms-cta-wrap"><a class="btn pri" href="https://wa.me/94752017057?text=Hi%20Ayshsika%2C%20I%20need%20Graphic%20Design" target="_blank" rel="noopener">Order Graphic Design</a></div>
+</section>
+
+
+<!-- =========================================================
+     2. INTERIOR DESIGN
+     Images: images/interior1.jpg ... images/interior4.jpg
+========================================================== -->
+<section id="interior" class="ms-sec">
+  <div class="ms-head">
+    <div>
+      <p class="kick">INTERIOR DESIGN</p>
+      <h2>2D plans &amp; <span class="grad">3D designs</span></h2>
+    </div>
+    <span class="ms-price" data-p="interior">Starting from Rs. 8,000</span><!-- PRICE-A INGA MAATHUNGA -->
+  </div>
+  <p class="ms-desc">Space planning, 2D layouts and realistic 3D renders for homes, shops and offices.</p>
+
+  <div class="ms-grid">
+    <figure class="ms-card"><img src="images/interior1.jpg" alt="Living room 3D design" loading="lazy"><figcaption>Living Room 3D</figcaption></figure>
+    <figure class="ms-card"><img src="images/interior2.jpg" alt="Kitchen 3D design" loading="lazy"><figcaption>Kitchen 3D</figcaption></figure>
+    <figure class="ms-card"><img src="images/interior3.jpg" alt="Bedroom 3D design" loading="lazy"><figcaption>Bedroom 3D</figcaption></figure>
+    <figure class="ms-card"><img src="images/interior4.jpg" alt="2D floor plan" loading="lazy"><figcaption>2D Floor Plan</figcaption></figure>
+  </div>
+
+  <div class="ms-cta-wrap"><a class="btn pri" href="https://wa.me/94752017057?text=Hi%20Ayshsika%2C%20I%20need%20Interior%20Design" target="_blank" rel="noopener">Order Interior Design</a></div>
+</section>
+
+
+<!-- =========================================================
+     3. VIDEO EDITING  (videos ODUM)
+     Option A: video file -> videos/video1.mp4  (+ images/video1-thumb.jpg thumbnail)
+     Option B: YouTube video -> keezha irukkura iframe block-a use pannunga
+     Tip: Video 25MB-ku keezha irukkattum. Perusa irundha YouTube use pannunga.
+========================================================== -->
+<section id="video" class="ms-sec">
+  <div class="ms-head">
+    <div>
+      <p class="kick">VIDEO EDITING</p>
+      <h2>Videos that <span class="grad">stand out</span></h2>
+    </div>
+    <span class="ms-price" data-p="video">Starting from Rs. 1,500</span><!-- PRICE-A INGA MAATHUNGA -->
+  </div>
+  <p class="ms-desc">Reels, promo videos and YouTube edits with clean cuts, music and effects. Press play to watch.</p>
+
+  <div class="ms-grid video">
+
+    <!-- Option A: normal video file -->
+    <figure class="ms-card">
+      <video controls preload="metadata" playsinline poster="images/video1-thumb.jpg">
+        <source src="videos/video1.mp4" type="video/mp4">
+        Your browser does not support video.
+      </video>
+      <figcaption>YouTube Video: Photoshop Tips</figcaption>
+    </figure>
+
+    <figure class="ms-card">
+      <video controls preload="metadata" playsinline poster="images/video2-thumb.jpg">
+        <source src="videos/video2.mp4" type="video/mp4">
+      </video>
+      <figcaption>Food Reel: Best Biryani</figcaption>
+    </figure>
+
+    <!-- Option B: YouTube video (VIDEO_ID-a maathunga)
+         Example link: https://www.youtube.com/watch?v=abc123XYZ  -> VIDEO_ID = abc123XYZ
+    <figure class="ms-card">
+      <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Video editing sample" loading="lazy" allowfullscreen></iframe>
+      <figcaption>YouTube Edit</figcaption>
+    </figure>
+    -->
+  </div>
+
+  <div class="ms-cta-wrap"><a class="btn pri" href="https://wa.me/94752017057?text=Hi%20Ayshsika%2C%20I%20need%20Video%20Editing" target="_blank" rel="noopener">Order Video Editing</a></div>
+</section>
+
+
+<!-- =========================================================
+     4. WEB DEVELOPMENT
+     Images: website screenshots -> images/web1.jpg, images/web2.jpg ...
+     href-la website address-a podunga
+========================================================== -->
+<section id="web" class="ms-sec">
+  <div class="ms-head">
+    <div>
+      <p class="kick">WEB DEVELOPMENT</p>
+      <h2>Modern, fast <span class="grad">websites</span></h2>
+    </div>
+    <span class="ms-price" data-p="web">Starting from Rs. 3,000</span><!-- PRICE-A INGA MAATHUNGA -->
+  </div>
+  <p class="ms-desc">Responsive websites that look great on mobile and computer. Click a card to open the live website.</p>
+
+  <div class="ms-grid">
+    <figure class="ms-card">
+      <img src="images/web1.jpg" alt="Website project 1" loading="lazy">
+      <figcaption>Business Website</figcaption>
+    </figure>
+    <figure class="ms-card">
+      <img src="images/web2.jpg" alt="Website project 2" loading="lazy">
+      <figcaption>Portfolio Website</figcaption>
+    </figure>
+    <figure class="ms-card">
+      <img src="images/web3.jpg" alt="Website project 3" loading="lazy">
+      <figcaption>Online Shop</figcaption>
+    </figure>
+  </div>
+
+  <div class="ms-cta-wrap"><a class="btn pri" href="https://wa.me/94752017057?text=Hi%20Ayshsika%2C%20I%20need%20a%20Website" target="_blank" rel="noopener">Order a Website</a></div>
+</section>
+
+
+<!-- =========================================================
+     5. UI/UX DESIGN
+     Images: Figma screens -> images/uiux1.jpg ... images/uiux3.jpg
+========================================================== -->
+<section id="uiux" class="ms-sec">
+  <div class="ms-head">
+    <div>
+      <p class="kick">UI/UX DESIGN</p>
+      <h2>Clean, easy <span class="grad">interfaces</span></h2>
+    </div>
+    <span class="ms-price" data-p="uiux">Starting from Rs. 3,500</span><!-- PRICE-A INGA MAATHUNGA -->
+  </div>
+  <p class="ms-desc">App and website screens designed so users can find things easily.</p>
+
+  <div class="ms-grid">
+    <figure class="ms-card"><img src="images/uiux1.jpg" alt="Journey planner home screen" loading="lazy"><figcaption>Bus &amp; Train Journey Planner</figcaption></figure>
+    <figure class="ms-card"><img src="images/uiux2.jpg" alt="UI design screen 2" loading="lazy"><figcaption>Mobile App Screens</figcaption></figure>
+    <figure class="ms-card"><img src="images/uiux3.jpg" alt="UI design screen 3" loading="lazy"><figcaption>Website Dashboard</figcaption></figure>
+  </div>
+
+  <div class="ms-cta-wrap"><a class="btn pri" href="https://wa.me/94752017057?text=Hi%20Ayshsika%2C%20I%20need%20UI%2FUX%20Design" target="_blank" rel="noopener">Order UI/UX Design</a></div>
+</section>
+
+</main>
+<script>
+/* hide cards whose image/video file is missing */
+(function(){function h(n){var f=n.closest('figure');if(f)f.style.display='none'}
+document.querySelectorAll('.ms-card img').forEach(function(i){if(i.complete&&i.naturalWidth===0)h(i)});
+document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&t.closest('.ms-grid'))h(t)},true);})();
+</script>
+<script src="services-data.js"></script>
+<script src="prices.js"></script>
+<script src="script.js"></script>
+<script src="analytics.js" defer></script>
+</body>
+</html>

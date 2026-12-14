@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<title>Project Brief Form | AYSHSIKA</title>
+<meta name="description" content="Tell Ayshsika about your project: business, style, colors, budget and deadline. Send it on WhatsApp.">
+<link rel="canonical" href="https://ayshsika.com/brief.html">
+<meta property="og:title" content="Project Brief Form"><meta property="og:description" content="Tell Ayshsika about your project: business, style, colors, budget and deadline. Send it on WhatsApp."><meta property="og:image" content="https://ayshsika.com/og-image.png"><meta property="og:type" content="website">
+<style>
+.doc{max-width:780px}.doc h2{font-size:1.6rem;margin:34px 0 8px}.doc p,.doc li{color:var(--muted);line-height:1.8}.doc ul,.doc ol{padding-left:22px}
+.pt{width:100%;border-collapse:collapse;margin:14px 0}.pt td,.pt th{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left}.pt td:last-child,.pt th:last-child{text-align:right;white-space:nowrap}
+.cta{margin:34px 0;padding:24px;border-radius:20px;border:1px solid var(--line);background:var(--card)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:24px}
+.bc{display:block;padding:24px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:inherit;text-decoration:none;transition:.2s}.bc:hover{border-color:#8A4DFF;transform:translateY(-3px)}
+.bc h3{margin:0 0 8px}.bc p{margin:0;color:var(--muted)}
+.bf label{display:block;margin:16px 0 6px;font-weight:700}.bf input,.bf select,.bf textarea{width:100%;padding:12px 15px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:inherit;font:inherit}
+.bf textarea{min-height:110px;resize:vertical}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{margin:0;font-weight:600}.chips input{display:none}
+.chips span{display:inline-block;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer}.chips input:checked+span{background:linear-gradient(90deg,#3FB6F2,#8A4DFF 60%,#C23DEB);color:#fff;border-color:transparent}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.ok{color:#2ecc71;font-weight:700}@media(max-width:600px){.two{grid-template-columns:1fr}}
+</style></head>
+<body data-page="doc">
+<main class="wrap sec doc">
+<p><a href="index.html">&larr; Back to home</a></p><p class="kick">PROJECT BRIEF</p><h1 style="margin:0">Tell us about your <span class="grad">project</span></h1>
+<p class="tag">The more you tell us, the faster and better we can work. Fill what you can. Everything is optional except your name and service.</p>
+<form class="bf" id="bf">
+<div class="two"><div><label for="nm">Your name *</label><input id="nm" required></div><div><label for="bn">Business name</label><input id="bn"></div></div>
+<div class="two"><div><label for="sv">Service *</label><select id="sv" required><option>Logo / Graphic Design</option><option>Video Editing</option><option>UI/UX Design</option><option>Interior Design</option><option>Website</option><option>Not sure yet</option></select></div><div><label for="dl">When do you need it?</label><input id="dl" placeholder="e.g. within 2 weeks, 20 January"></div></div>
+<label for="ab">About your business and this project</label><textarea id="ab" placeholder="What do you do? Who are your customers? What do you want us to make?"></textarea>
+<label>Style (choose any)</label><div class="chips"><label><input type="checkbox" name="style" value="Modern"><span>Modern</span></label><label><input type="checkbox" name="style" value="Minimal"><span>Minimal</span></label><label><input type="checkbox" name="style" value="Luxury"><span>Luxury</span></label><label><input type="checkbox" name="style" value="Colorful"><span>Colorful</span></label><label><input type="checkbox" name="style" value="Traditional"><span>Traditional</span></label><label><input type="checkbox" name="style" value="Playful"><span>Playful</span></label></div>
+<div class="two"><div><label for="cl">Colors you like</label><input id="cl" placeholder="e.g. navy and gold"></div><div><label for="bd">Your budget</label><input id="bd" placeholder="e.g. Rs. 20,000"></div></div>
+<label for="rf">Examples you like (links or names)</label><textarea id="rf" placeholder="Paste links to logos, websites or designs you like"></textarea>
+<label for="ct">Do you already have your content (text, photos, logo)?</label><select id="ct"><option>Yes, everything is ready</option><option>Partly</option><option>No, I need help</option></select>
+<div class="acts"><button class="btn pri" type="submit">Send brief on WhatsApp</button><button class="btn" type="button" id="cp">Copy brief</button></div><p id="msg" class="ok"></p>
+</form>
+</main>
+<script>
+(function(){
+  var f=document.getElementById('bf'),msg=document.getElementById('msg');
+  function g(id){return (document.getElementById(id).value||'').trim()}
+  function build(){
+    var st=[].slice.call(f.querySelectorAll('input[name=style]:checked')).map(function(x){return x.value}).join(', ');
+    var L=['*Project brief for Ayshsika*','Name: '+g('nm')];
+    function add(l,v){if(v)L.push(l+': '+v)}
+    add('Business',g('bn'));add('Service',g('sv'));add('Needed by',g('dl'));add('About the project',g('ab'));add('Style',st);add('Colors',g('cl'));add('Budget',g('bd'));add('Examples',g('rf'));add('Content ready',g('ct'));
+    return L.join('\n');
+  }
+  f.addEventListener('submit',function(e){e.preventDefault();window.open('https://wa.me/94752017057?text='+encodeURIComponent(build()),'_blank','noopener')});
+  document.getElementById('cp').onclick=function(){
+    if(!g('nm')){msg.textContent='Please enter your name first.';return}
+    (navigator.clipboard?navigator.clipboard.writeText(build()):Promise.reject()).then(function(){msg.textContent='Brief copied. Paste it in WhatsApp or email.'}).catch(function(){msg.textContent='Could not copy. Use the WhatsApp button instead.'});
+  };
+})();
+</script>
+<script src="effects.js" defer></script>
+<script src="services-data.js"></script>
+<script src="script.js"></script>
+<script src="analytics.js" defer></script>
+</body></html>

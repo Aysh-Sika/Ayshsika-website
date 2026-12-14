@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Work | உங்கள் பெயர்</title>
+  <meta name="description" content="Graphic design work: logos, wedding invitations, flyers and social media designs.">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #222;
+      background: #f7f7f7;
+    }
+
+    #work {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    #work h2 { margin: 0 0 8px; font-size: 32px; }
+    .work-intro { margin: 0 0 30px; color: #555; }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery figure {
+      margin: 0;
+      overflow: hidden;
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .gallery img {
+      display: block;
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      background: #e5e5e5;
+      transition: transform 0.3s ease;
+    }
+
+    .gallery figure:hover img { transform: scale(1.05); }
+
+    .gallery figcaption { padding: 12px; font-size: 15px; }
+
+    .behance-link { margin-top: 30px; }
+    .behance-link a { color: #0057ff; }
+
+    @media (max-width: 600px) {
+      #work { padding: 40px 16px; }
+      .gallery img { height: 220px; }
+    }
+  </style>
+</head>
+<body>
+
+  <section id="work">
+    <h2>My Work</h2>
+    <p class="work-intro">Naan seidha sila designs</p>
+
+    <div class="gallery">
+      <figure>
+        <img src="images/work1.jpg" alt="Design 1" loading="lazy">
+        <figcaption>Logo Design</figcaption>
+      </figure>
+
+      <figure>
+        <img src="images/work2.jpg" alt="Design 2" loading="lazy">
+        <figcaption>Wedding Invitation</figcaption>
+      </figure>
+
+      <figure>
+        <img src="images/work3.jpg" alt="Design 3" loading="lazy">
+        <figcaption>Social Media Post</figcaption>
+      </figure>
+
+      <figure>
+        <img src="images/work4.jpg" alt="Design 4" loading="lazy">
+        <figcaption>Flyer Design</figcaption>
+      </figure>
+
+      <figure>
+        <img src="images/work5.jpg" alt="Design 5" loading="lazy">
+        <figcaption>CV Design</figcaption>
+      </figure>
+    </div>
+
+    <p class="behance-link">
+      <a href="https://www.behance.net/unga-username" target="_blank" rel="noopener">Behance-la melum paarungal</a>
+    </p>
+  </section>
+
+</body>
+</html>

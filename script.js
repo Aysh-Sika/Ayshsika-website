@@ -8,7 +8,7 @@ const LOGO = "ayshsika-logo.png";      // logo file name
 const ADVANCE = 50;                    // advance payment percentage
 const SOCIAL = { facebook: "", instagram: "", tiktok: "", youtube: "", linkedin: "" };  // paste your page links between the quotes
 const RATE = 300;                      // 1 USD = how many LKR
-const SALE = { on: true, percent: 20, until: "2026-12-31T23:59:59" };
+const SALE = { on: true, percent: 20, from: "2026-12-15T00:00:00+05:30", until: "2026-12-31T23:59:59+05:30" };   // offer shows only between "from" and "until" (Sri Lanka time)
 const NAV  = [["Home","index.html"],["About","index.html#about"],["Services","services.html"],["Contact","index.html#contact"]];
 /* ------------------------------------------ */
 
@@ -22,7 +22,7 @@ let cur = get("cur") || "LKR";
 let cart = []; try { cart = JSON.parse(get("cart") || "[]"); } catch (e) {}
 if (get("theme") === "light") document.body.classList.add("light");
 
-const saleOn = () => SALE.on && new Date() <= new Date(SALE.until);
+const saleOn = () => SALE.on && new Date() >= new Date(SALE.from) && new Date() <= new Date(SALE.until);
 const disc   = n => saleOn() ? Math.round(n * (100 - SALE.percent) / 100) : n;
 const money  = n => cur === "LKR" ? "Rs. " + n.toLocaleString("en-US") : "$" + Math.round(n / RATE).toLocaleString("en-US");
 const priceHTML = n => saleOn() ? `<s>${money(n)}</s><b>${money(disc(n))}</b>` : `<b>${money(n)}</b>`;
@@ -35,14 +35,12 @@ document.head.insertAdjacentHTML("beforeend", '<link rel="stylesheet" href="http
 const socialIcons = { facebook: "fa-facebook-f", instagram: "fa-instagram", tiktok: "fa-tiktok", youtube: "fa-youtube", linkedin: "fa-linkedin-in" };
 const socialHTML = Object.keys(socialIcons).filter(k => SOCIAL[k]).map(k => `<a href="${SOCIAL[k]}" target="_blank" rel="noopener" aria-label="${k}"><i class="fa-brands ${socialIcons[k]}"></i></a>`).join("")
   + `<a href="${wa("Hello Ayshsika!")}" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>`;
-document.head.insertAdjacentHTML("beforeend", '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">');
 /* ---------- shared layout ---------- */
 const here = location.pathname.split("/").pop() || "index.html";
 const isSvc = Object.values(PAGES).includes(here) || here === "services.html";
 const active = n => (n[0] === "Services" && isSvc) || (n[0] === "Home" && here === "index.html");
 
 document.body.insertAdjacentHTML("afterbegin", `
-<canvas id="bg" aria-hidden="true"></canvas>
 <div class="sale" id="sale" hidden><b id="saleTxt"></b><span id="saleTime"></span><a href="index.html#contact">Claim the offer</a></div>
 <header class="hd"><div class="wrap nav">
   <a class="brand" href="index.html"><img src="${LOGO}" alt="Ayshsika logo"><span>AYSHSIKA</span></a>
@@ -184,36 +182,8 @@ function tickSale() {
 }
 tickSale(); setInterval(tickSale, 1000);
 
-/* ---------- animated network background ---------- */
-(() => {
-  const cv = $("#bg"), cx = cv.getContext("2d"); let W, H, P = [];
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const size = () => { W = cv.width = innerWidth; H = cv.height = innerHeight;
-    P = Array.from({ length: Math.round(W * H / 24000) }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .3, vy: (Math.random() - .5) * .3, c: Math.random() > .5 ? "56,200,255" : "255,45,247" })); };
-  const draw = () => {
-    cx.clearRect(0, 0, W, H);
-    const k = document.body.classList.contains("light") ? .5 : 1;
-    for (const p of P) { if (!still) { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1; } }
-    for (let i = 0; i < P.length; i++) { for (let j = i + 1; j < P.length; j++) {
-      const a = P[i], b = P[j], d = Math.hypot(a.x - b.x, a.y - b.y);
-      if (d < 150) { cx.strokeStyle = `rgba(${a.c},${(1 - d / 150) * .22 * k})`; cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke(); } }
-      cx.fillStyle = `rgba(${P[i].c},${.8 * k})`; cx.beginPath(); cx.arc(P[i].x, P[i].y, 2, 0, 7); cx.fill(); }
-    if (!still) requestAnimationFrame(draw);
-  };
-  addEventListener("resize", () => { size(); if (still) draw(); }); size(); draw();
-})();
+/* (the old network background and custom cursor were removed: effects.js does this now) */
 
-/* ---------- custom mouse cursor ---------- */
-if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
-  document.body.classList.add("cc");
-  document.body.insertAdjacentHTML("beforeend", '<div class="cd" id="cd"></div><div class="cr" id="cr"></div>');
-  const cd = $("#cd"), cr = $("#cr"); let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
-  addEventListener("mousemove", e => { mx = e.clientX; my = e.clientY; cd.style.transform = `translate(${mx}px,${my}px)`; });
-  (function loop() { rx += (mx - rx) * .16; ry += (my - ry) * .16; cr.style.transform = `translate(${rx}px,${ry}px)`; requestAnimationFrame(loop); })();
-  document.addEventListener("mouseover", e => cr.classList.toggle("big", !!e.target.closest("a, button, .card, select, input, textarea")));
-  document.addEventListener("mousedown", () => cr.classList.add("down"));
-  document.addEventListener("mouseup", () => cr.classList.remove("down"));
-}
 /* ---------- animations ---------- */
 (() => {
   const bar = document.createElement("div"); bar.id = "sp"; document.body.appendChild(bar);

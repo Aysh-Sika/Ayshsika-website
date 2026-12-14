@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<title>Free Color Palette Generator | AYSHSIKA</title>
+<meta name="description" content="Free color palette generator for logos and websites. Press space to generate, click a color to copy.">
+<style>
+.pal{display:grid;grid-template-columns:repeat(5,1fr);height:320px;border-radius:22px;overflow:hidden;border:1px solid var(--line);margin:26px 0}
+.sw{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px;padding:16px 6px;cursor:pointer;font-weight:800;font-size:.95rem}
+.sw button{border:0;border-radius:999px;padding:5px 12px;font-size:.75rem;cursor:pointer;background:rgba(0,0,0,.28);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.msg{min-height:1.4em;color:var(--muted)}
+@media(max-width:640px){.pal{grid-template-columns:1fr;height:auto}.sw{flex-direction:row;justify-content:space-between;padding:18px}}
+</style></head>
+<body>
+<main class="wrap sec">
+  <p><a href="index.html">&larr; Back to home</a></p>
+  <p class="kick">FREE TOOL</p>
+  <h1 style="margin:0">Color Palette <span class="grad">Generator</span></h1>
+  <p class="tag">Press <b>Space</b> or the button. Click a color to copy it. Lock the ones you like.</p>
+  <div class="row"><button class="btn pri" id="gen" type="button">Generate palette</button><label>Start from a color <input type="color" id="base" value="#8a4dff"></label></div>
+  <div class="pal" id="pal"></div>
+  <p class="msg" id="msg">&nbsp;</p>
+  <p>Need a logo or full brand design in these colors? <a class="btn pri" href="https://wa.me/94752017057?text=Hi%20Ayshsika%2C%20I%20need%20a%20logo" target="_blank" rel="noopener">Message us on WhatsApp</a></p>
+</main>
+<script>
+(function(){
+var pal=document.getElementById('pal'),msg=document.getElementById('msg'),base=document.getElementById('base'),cols=[],locked=[];
+function h2hex(h,s,l){s/=100;l/=100;var a=s*Math.min(l,1-l);function f(n){var k=(n+h/30)%12,c=l-a*Math.max(Math.min(k-3,9-k,1),-1);return Math.round(255*c).toString(16).padStart(2,'0')}return '#'+f(0)+f(8)+f(4)}
+function hue(hex){var r=parseInt(hex.substr(1,2),16)/255,g=parseInt(hex.substr(3,2),16)/255,b=parseInt(hex.substr(5,2),16)/255,m=Math.max(r,g,b),n=Math.min(r,g,b),d=m-n,h=0;if(d){h=m==r?((g-b)/d)%6:m==g?(b-r)/d+2:(r-g)/d+4}return Math.round((h*60+360)%360)}
+function dark(hex){var r=parseInt(hex.substr(1,2),16),g=parseInt(hex.substr(3,2),16),b=parseInt(hex.substr(5,2),16);return (r*299+g*587+b*114)/1000<150}
+function gen(){var h=hue(base.value),off=[0,30,180,210,330];
+  for(var i=0;i<5;i++){if(!locked[i])cols[i]=h2hex((h+off[i]+Math.random()*14)%360,45+Math.random()*40,i==4?88:38+Math.random()*30)}
+  draw()}
+function draw(){pal.innerHTML='';cols.forEach(function(c,i){var d=document.createElement('div');d.className='sw';d.style.background=c;d.style.color=dark(c)?'#fff':'#111';
+  d.innerHTML='<span>'+c.toUpperCase()+'</span><button type="button">'+(locked[i]?'Locked':'Lock')+'</button>';
+  d.onclick=function(e){if(e.target.tagName=='BUTTON'){locked[i]=!locked[i];draw();return}
+    if(navigator.clipboard)navigator.clipboard.writeText(c.toUpperCase());msg.textContent='Copied '+c.toUpperCase()};pal.appendChild(d)})}
+document.getElementById('gen').onclick=gen;base.oninput=function(){locked=[];gen()};
+document.addEventListener('keydown',function(e){if(e.code==='Space'&&e.target===document.body){e.preventDefault();gen()}});
+gen();})();
+</script>
+<script src="effects.js" defer></script>
+<script src="services-data.js"></script>
+<script src="script.js"></script>
+<script src="analytics.js" defer></script>
+</body></html>

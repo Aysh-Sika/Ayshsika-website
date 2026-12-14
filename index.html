@@ -1,14 +1,142 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><link rel="icon" type="image/png" href="favicon.png">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 <title>AYSHSIKA | Brands, interiors and stories crafted with care</title>
+<meta name="description" content="Ayshsika is a creative studio in Sri Lanka. Logos, posters, websites, video editing, UI/UX and interior 3D design with fair prices and 50% advance payment.">
+<link rel="canonical" href="https://ayshsika.com/">
+<meta name="theme-color" content="#070722">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Ayshsika">
+<meta property="og:title" content="Ayshsika | Brands, interiors and stories crafted with care">
+<meta property="og:description" content="Logos, websites, video editing, UI/UX and interior 3D design from one creative studio.">
+<meta property="og:url" content="https://ayshsika.com/"><meta property="og:image" content="https://ayshsika.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Ayshsika", "url": "https://ayshsika.com/", "logo": "https://ayshsika.com/ayshsika-logo.png", "image": "https://ayshsika.com/og-image.png", "description": "Creative studio in Sri Lanka for graphic design, web development, video editing, UI/UX and interior 3D design.", "foundingDate": "2023", "telephone": "+94752017057", "email": "Ayshsika97@gmail.com", "areaServed": ["Sri Lanka", "Worldwide"], "serviceType": ["Graphic Design", "Web Development", "Video Editing", "UI/UX Design", "Interior Design"]}</script>
+<style>
+/* OUR WORK gallery */
+#work .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-top:28px}
+#work .gallery figure{margin:0;overflow:hidden;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(128,128,128,.25)}
+#work .gallery video{display:block;width:100%;height:250px;object-fit:cover;background:#000}
+#work .gallery img{display:block;width:100%;height:250px;object-fit:cover;background:rgba(128,128,128,.2);transition:transform .3s ease}
+#work .gallery figure:hover img{transform:scale(1.05)}
+#work .gallery figcaption{padding:12px 14px;font-size:15px}
+@media (max-width:600px){#work .gallery img{height:220px}}
+
+/* REVIEWS carousel */
+.rvw{margin-top:34px}
+.rvw-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.rvw-sum{display:flex;align-items:center;gap:16px;color:var(--muted);font-size:.95rem;line-height:1.4}
+.rvw-sum b{font-family:"Cormorant Garamond",serif;font-size:3.2rem;font-weight:600;line-height:1;color:var(--text)}
+.rvw-sum .st,.rvw-stars{color:#FFC84A;letter-spacing:4px}
+.rvw-nav{display:flex;gap:10px}
+.rvw-btn{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:1.2rem;cursor:pointer;transition:.2s}
+.rvw-btn:hover{border-color:#8A4DFF;background:rgba(138,77,255,.18);transform:scale(1.06)}
+
+.rvw-stage{position:relative;display:grid;overflow:hidden;border-radius:28px;padding:clamp(28px,5vw,64px);
+ border:1px solid transparent;
+ background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(135deg,rgba(56,200,255,.55),rgba(138,77,255,.45),rgba(255,45,247,.5)) border-box}
+.rvw-stage::before{content:"\201C";position:absolute;left:clamp(14px,3vw,40px);top:-34px;font:600 15rem/1 "Cormorant Garamond",serif;
+ background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.16;pointer-events:none}
+.rvw-slide{grid-area:1/1;position:relative;display:flex;flex-direction:column;gap:24px;justify-content:center;
+ opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .5s,transform .5s,visibility 0s .5s}
+.rvw-slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .5s,transform .5s}
+.rvw-q{margin:0;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:clamp(1.2rem,2.1vw,1.6rem);line-height:1.65}
+.rvw-by{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.rvw-av{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--grad);color:#fff;font-weight:800;font-size:1.15rem;flex:none}
+.rvw-av.sm{width:38px;height:38px;font-size:.95rem}
+.rvw-nm b{display:block;font-size:1.05rem}
+.rvw-nm small,.rvw-tab small{color:var(--muted)}
+.rvw-tag{margin-left:auto;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:.85rem;font-weight:700}
+
+.rvw-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:18px}
+.rvw-tab{position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;padding:14px 16px;text-align:left;border-radius:16px;
+ border:1px solid var(--line);background:var(--card);color:var(--muted);font:inherit;cursor:pointer;transition:.25s}
+.rvw-tab b{display:block;color:var(--text);font-size:.92rem}
+.rvw-tab small{display:block;font-size:.78rem}
+.rvw-tab:hover{border-color:rgba(138,77,255,.6)}
+.rvw-tab.on{border-color:rgba(138,77,255,.7);background:rgba(138,77,255,.12)}
+.rvw-tab::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--grad)}
+.rvw-tab.on::after{animation:rvwp var(--d,8s) linear forwards}
+.rvw.paused .rvw-tab.on::after{animation-play-state:paused}
+.rvw.static .rvw-tab.on::after{animation:none;width:100%}
+@keyframes rvwp{to{width:100%}}
+
+@media(max-width:860px){
+  .rvw-tabs{display:flex;overflow-x:auto;scrollbar-width:none}
+  .rvw-tabs::-webkit-scrollbar{display:none}
+  .rvw-tab{flex:0 0 auto;min-width:170px}
+  .rvw-tag{margin-left:0}
+  .rvw-stage::before{font-size:10rem;top:-20px}
+}
+
+/* ===== TOP BAR / STATS / OFFER / FOUNDER / PRICES / FREE TOOL ===== */
+.tb{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center;padding:8px 14px;font-size:.85rem;font-weight:600;background:rgba(138,77,255,.14);border-bottom:1px solid var(--line)}
+.tb a{color:inherit;text-decoration:none}.tb a:hover{text-decoration:underline}
+.stat-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;text-align:center}
+.stat-strip div{padding:22px 10px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.stat-strip b{display:block;font:600 2.6rem/1 "Cormorant Garamond",serif}
+.stat-strip span{color:var(--muted);font-size:.9rem}
+.fnd{display:grid;grid-template-columns:minmax(220px,380px) 1fr;gap:clamp(24px,5vw,60px);align-items:center}
+.fnd img{width:100%;height:auto;border-radius:26px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(138,77,255,.25)}
+.fnd ul{padding:0;margin:18px 0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.fnd li{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:.85rem;font-weight:700}
+.pc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-top:26px}
+.pc{padding:24px;border-radius:20px;border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;gap:8px}
+.pc small{color:var(--muted)}.pc b{font:600 1.9rem/1.1 "Cormorant Garamond",serif}
+.pc .btn{margin-top:8px;text-align:center}
+.ftool{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:26px 30px;border-radius:22px;border:1px solid var(--line);background:var(--card)}
+.ftool h3{margin:0 0 4px}.ftool p{margin:0;color:var(--muted)}
+.rvw-av img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.rvw-share{text-align:center;margin-top:22px}
+@media(max-width:760px){.fnd{grid-template-columns:1fr}.fnd img{max-width:320px;margin:0 auto}}
+
+
+/* FAQ + CASES + FOOTER */
+.faq{max-width:820px;margin:26px 0 0}
+.faq details{border:1px solid var(--line);border-radius:16px;background:var(--card);margin-bottom:12px;padding:0 20px;transition:border-color .2s}
+.faq details[open]{border-color:rgba(138,77,255,.6)}
+.faq summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:700;display:flex;justify-content:space-between;gap:14px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.4rem;line-height:1;color:#8A4DFF;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 0 18px;color:var(--muted);line-height:1.7}
+.case-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:26px}
+.case{border:1px solid var(--line);border-radius:22px;background:var(--card);overflow:hidden;display:flex;flex-direction:column}
+.case img{width:100%;height:190px;object-fit:cover;display:block}
+.case .cb{padding:22px;display:flex;flex-direction:column;gap:12px}
+.case .tg{align-self:flex-start;padding:5px 12px;border-radius:999px;border:1px solid var(--line);font-size:.75rem;font-weight:700}
+.case h3{margin:0;font-size:1.25rem}
+.case dl{margin:0;display:grid;gap:10px}.case dt{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#8A4DFF;font-weight:800}
+.case dd{margin:2px 0 0;color:var(--muted);line-height:1.6;font-size:.95rem}
+.ay-ft{border-top:1px solid var(--line);padding:56px 0 96px;margin-top:40px;position:relative;z-index:1}.ay-ft>.wrap{display:block}
+.ay-ft .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:34px}
+.ay-ft h4{margin:0 0 14px;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.ay-ft a{display:block;color:inherit;text-decoration:none;margin-bottom:9px;opacity:.9}.ay-ft a:hover{opacity:1;color:#38C8FF}
+.ay-ft p{color:var(--muted);line-height:1.7;margin:0 0 10px}
+.ay-ft .bot{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:var(--muted);font-size:.85rem}
+@media(max-width:800px){.ay-ft .cols{grid-template-columns:1fr 1fr}}@media(max-width:520px){.ay-ft .cols{grid-template-columns:1fr}}
+
+/* RESOURCES + REFERRAL */
+.res-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.refer{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center;padding:clamp(24px,4vw,44px);border-radius:26px;border:1px solid rgba(138,77,255,.5);background:linear-gradient(120deg,rgba(56,200,255,.10),rgba(138,77,255,.14),rgba(255,45,247,.10))}
+.refer h2{margin:6px 0 10px}.refer p{margin:0 0 10px;color:var(--muted)}
+.refer input{width:100%;padding:13px 16px;margin-bottom:12px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:inherit;font:inherit}
+.refer small{display:block;margin-top:10px;color:var(--muted)}
+@media(max-width:800px){.refer{grid-template-columns:1fr}}
+
+.pc b .pr s{font-size:.95rem;opacity:.55;margin:0 8px 0 4px;font-family:Manrope,sans-serif;font-weight:500}
+.pc b .pr b{font:inherit}
+.ay-ft .soc{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.ay-ft .soc a{display:grid;place-items:center;width:40px;height:40px;margin:0;border-radius:50%;border:1px solid var(--line)}
+.ay-ft .soc a:hover{border-color:#38C8FF}
+</style>
 </head>
 <body data-page="home">
+<div class="tb" id="tb"><a href="tel:+94752017057">&#128222; +94 75 201 7057</a><a href="https://wa.me/94752017057" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:Ayshsika97@gmail.com">Ayshsika97@gmail.com</a></div>
 <main>
 
 <!-- HERO -->
@@ -43,6 +171,17 @@
   </div>
 </section>
 
+<!-- STATS + OFFER -->
+<section class="wrap" style="padding-bottom:10px">
+  <div class="stat-strip">
+    <div><b data-count="3" data-plus="1">0</b><span>Years of experience</span></div>
+    <div><b data-count="5">0</b><span>Creative services</span></div>
+    <div><b data-count="5">0</b><span>Countries served</span></div>
+    <div><b data-count="100" data-pct="1">0</b><span>Custom work</span></div>
+  </div>
+  
+</section>
+
 <!-- ABOUT -->
 <section id="about" class="wrap sec">
   <div class="ab-wrap">
@@ -66,12 +205,103 @@
   </div>
 </section>
 
+<!-- FOUNDER -->
+<section id="founder" class="wrap sec">
+  <div class="fnd">
+    <img src="images/founder.jpg" alt="Founder of Ayshsika at her desk" loading="lazy">
+    <div>
+      <p class="kick">MEET THE FOUNDER</p>
+      <h2>Hi, I&rsquo;m the <span class="grad">founder</span> of Ayshsika</h2>
+      <!-- UNGA PERU INGA: <h3>Your Name</h3> -->
+      <p>I started Ayshsika in 2023 to help small businesses look professional. Every logo, website, video and interior is made by me with care, and I stay with you until you are happy.</p>
+      <ul><li>Graphic Design</li><li>Video Editing</li><li>Web Development</li><li>UI/UX</li><li>Interior 3D</li></ul>
+      <a class="btn pri" href="https://wa.me/94752017057" target="_blank" rel="noopener">Talk to me on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
 <!-- SERVICES -->
 <section id="services" class="wrap sec">
   <p class="kick">SERVICES</p>
   <h2>What we <span class="grad">create</span></h2>
   <p class="tag">Choose a service to see everything included and the prices.</p>
   <div class="grid" id="svcGrid"></div>
+</section>
+
+<!-- OUR WORK -->
+<section id="work" class="wrap sec">
+  <p class="kick">OUR WORK</p>
+  <h2>Some of our <span class="grad">designs</span></h2>
+  <p class="tag">A few projects we have completed for our clients.</p>
+  <div class="gallery">
+      <figure data-cat="Graphic Design" data-sub="Flyers &amp; Menus"><img src="images/work1.jpg" alt="Restaurant menu design" loading="lazy"><figcaption>Restaurant Menu Design</figcaption></figure>
+      <figure data-cat="Graphic Design" data-sub="Logo Design"><img src="images/graphic1.jpg" alt="Zyro Graphics logo design" loading="lazy"><figcaption>Logo Design</figcaption></figure>
+      <figure data-cat="Graphic Design" data-sub="Invitations"><img src="images/graphic2.jpg" alt="Wedding invitation design" loading="lazy"><figcaption>Wedding Invitation</figcaption></figure>
+      <figure data-cat="Graphic Design" data-sub="Invitations"><img src="images/graphic3.jpg" alt="Baby shower welcome invitation design" loading="lazy"><figcaption>Baby Shower Invitation</figcaption></figure>
+      <figure data-cat="Graphic Design" data-sub="Flyers &amp; Menus"><img src="images/graphic4.jpg" alt="Burger restaurant promo flyer" loading="lazy"><figcaption>Restaurant Promo Flyer</figcaption></figure>
+      <figure data-cat="Graphic Design" data-sub="Flyers &amp; Menus"><img src="images/graphic5.jpg" alt="Restaurant menu flyer design" loading="lazy"><figcaption>Menu Flyer</figcaption></figure>
+      <figure data-cat="Graphic Design" data-sub="Posters"><img src="images/graphic6.jpg" alt="Education course levels and schedule poster" loading="lazy"><figcaption>Education Poster</figcaption></figure>
+      <figure data-cat="Interior Design" data-sub="Design Proposals"><img src="images/work2.jpg" alt="Interior design proposal" loading="lazy"><figcaption>Interior Design Proposal</figcaption></figure>
+      <figure data-cat="Interior Design" data-sub="3D Renders"><img src="images/interior1.jpg" alt="Living Room 3D" loading="lazy"><figcaption>Living Room 3D</figcaption></figure>
+      <figure data-cat="Interior Design" data-sub="3D Renders"><img src="images/interior2.jpg" alt="Kitchen 3D" loading="lazy"><figcaption>Kitchen 3D</figcaption></figure>
+      <figure data-cat="Interior Design" data-sub="3D Renders"><img src="images/interior3.jpg" alt="Bedroom 3D" loading="lazy"><figcaption>Bedroom 3D</figcaption></figure>
+      <figure data-cat="Interior Design" data-sub="2D Floor Plans"><img src="images/interior4.jpg" alt="2D Floor Plan" loading="lazy"><figcaption>2D Floor Plan</figcaption></figure>
+      <figure data-cat="Video Editing" data-sub="YouTube Videos"><video src="videos/video1.mp4#t=0.8" poster="images/video1-thumb.jpg" muted loop playsinline preload="metadata"></video><figcaption>YouTube Video: Photoshop Tips</figcaption></figure>
+      <figure data-cat="Video Editing" data-sub="Reels"><video src="videos/video2.mp4#t=0.8" poster="images/video2-thumb.jpg" muted loop playsinline preload="metadata"></video><figcaption>Food Reel: Best Biryani</figcaption></figure>
+      <figure data-cat="Web Development" data-sub="Business Websites"><img src="images/work3.jpg" alt="Website design" loading="lazy"><figcaption>Website Design</figcaption></figure>
+      <figure data-cat="Web Development" data-sub="Business Websites"><img src="images/web1.jpg" alt="Business Website" loading="lazy"><figcaption>Business Website</figcaption></figure>
+      <figure data-cat="Web Development" data-sub="Portfolio Websites"><img src="images/web2.jpg" alt="Portfolio Website" loading="lazy"><figcaption>Portfolio Website</figcaption></figure>
+      <figure data-cat="Web Development" data-sub="Online Stores"><img src="images/web3.jpg" alt="Online Shop" loading="lazy"><figcaption>Online Shop</figcaption></figure>
+      <figure data-cat="UI/UX Design" data-sub="Mobile App UI"><img src="images/uiux1.jpg" alt="Bus &amp; Train Journey Planner" loading="lazy"><figcaption>Bus &amp; Train Journey Planner</figcaption></figure>
+      <figure data-cat="UI/UX Design" data-sub="Mobile App UI"><img src="images/uiux2.jpg" alt="Mobile App Screens" loading="lazy"><figcaption>Mobile App Screens</figcaption></figure>
+      <figure data-cat="UI/UX Design" data-sub="Website UI"><img src="images/uiux3.jpg" alt="Website Dashboard" loading="lazy"><figcaption>Website Dashboard</figcaption></figure>
+  </div>
+  <div class="btns" style="margin-top:28px"><a class="btn pri" href="my-services.html">View all work &amp; prices</a></div>
+</section>
+
+<!-- DEVICES 3D -->
+<section id="devices" class="wrap sec dev-off">
+  <div class="dev-wrap">
+    <div>
+      <p class="kick">RESPONSIVE DESIGN</p>
+      <h2>Looks great on <span class="grad">every screen</span></h2>
+      <p class="tag">Our websites and apps are designed for laptops and phones, so your customers get the same smooth experience everywhere.</p>
+      <a class="btn pri" href="#work">See our work</a>
+    </div>
+    <div class="dev-stage" id="devStage">
+      <div class="dev-inner">
+        <div class="dev-laptop"><div class="scr"><img alt="Website design shown on a laptop" decoding="async"></div><div class="base"></div></div>
+        <div class="dev-phone"><img alt="App design shown on a phone" decoding="async"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section id="cases" class="wrap sec">
+  <p class="kick">CASE STUDIES</p>
+  <h2>How we <span class="grad">solve it</span></h2>
+  <p class="tag">A closer look at a few projects.</p>
+  <div class="case-grid">
+    <article class="case"><img src="images/case1.jpg" alt="Website for a business, Canada" loading="lazy" onerror="this.remove()"><div class="cb"><span class="tg">Web Development</span><h3>Website for a business, Canada</h3><dl><div><dt>The brief</dt><dd>A modern website that represents the business well and works on every device.</dd></div><div><dt>What we did</dt><dd>A responsive, easy to navigate website with clear sections and smooth performance.</dd></div><div><dt>The result</dt><dd>Client said the final result exceeded their expectations.</dd></div></dl></div></article>
+    <article class="case"><img src="images/case2.jpg" alt="Bus &amp; Train Journey Planner" loading="lazy" onerror="this.remove()"><div class="cb"><span class="tg">UI/UX Design</span><h3>Bus &amp; Train Journey Planner</h3><dl><div><dt>The brief</dt><dd>An easy interface where users can explore routes, find travel information and plan trips.</dd></div><div><dt>What we did</dt><dd>Clean, well organized layouts focused on a simple user journey.</dd></div><div><dt>The result</dt><dd>Client called the design modern, intuitive and user friendly.</dd></div></dl></div></article>
+    <article class="case"><img src="images/case3.jpg" alt="Modern living space, Sri Lanka" loading="lazy" onerror="this.remove()"><div class="cb"><span class="tg">Interior Design</span><h3>Modern living space, Sri Lanka</h3><dl><div><dt>The brief</dt><dd>Turn the client&rsquo;s ideas into a beautiful, elegant and comfortable home.</dd></div><div><dt>What we did</dt><dd>Space planning, color choices, furniture layout and 3D visuals.</dd></div><div><dt>The result</dt><dd>Client said the final design exceeded their expectations.</dd></div></dl></div></article>
+  </div>
+</section>
+
+<!-- PRICES + FREE TOOL -->
+<section id="prices" class="wrap sec">
+  <p class="kick">STARTING PRICES</p>
+  <h2>Clear <span class="grad">prices</span></h2>
+  <p class="tag">Final price depends on your project. Message us for an exact quote.</p>
+  <div class="pc-grid">
+    <div class="pc" data-p="graphic"><small>Graphic Design</small><b>From Rs. 1,500</b><a class="btn pri" href="https://wa.me/94752017057?text=Hi%20Ayshsika%2C%20I%20need%20Graphic%20Design" target="_blank" rel="noopener">Order</a></div><div class="pc" data-p="interior"><small>Interior Design</small><b>From Rs. 8,000</b><a class="btn pri" href="https://wa.me/94752017057?text=Hi%20Ayshsika%2C%20I%20need%20Interior%20Design" target="_blank" rel="noopener">Order</a></div><div class="pc" data-p="video"><small>Video Editing</small><b>From Rs. 1,500</b><a class="btn pri" href="https://wa.me/94752017057?text=Hi%20Ayshsika%2C%20I%20need%20Video%20Editing" target="_blank" rel="noopener">Order</a></div><div class="pc" data-p="web"><small>Web Development</small><b>From Rs. 3,000</b><a class="btn pri" href="https://wa.me/94752017057?text=Hi%20Ayshsika%2C%20I%20need%20a%20Website" target="_blank" rel="noopener">Order</a></div><div class="pc" data-p="uiux"><small>UI/UX Design</small><b>From Rs. 3,500</b><a class="btn pri" href="https://wa.me/94752017057?text=Hi%20Ayshsika%2C%20I%20need%20UI%2FUX%20Design" target="_blank" rel="noopener">Order</a></div>
+  </div>
+  <div class="res-row"><a class="btn pri" href="price-list.html">Download full price list (PDF)</a><a class="btn" href="brief.html">Fill the project brief</a><a class="btn" href="blog.html">Read our blog</a></div>
+  <div class="ftool" style="margin-top:32px">
+    <div><h3>&#127912; Free tools</h3><p>Color palette generator, image compressor and QR code maker. Free for everyone.</p></div>
+    <a class="btn" href="free-tools.html">Try free tools</a>
+  </div>
 </section>
 
 <!-- HOW IT WORKS / PAYMENT -->
@@ -89,7 +319,6 @@
     <h3>Payment details</h3>
     <div class="pay-grid">
       <div><small>Bank transfer</small><b>Details on WhatsApp</b><span>We send the payment details after you place your order.</span></div>
-      <div><small>International clients</small><b>PayPal / Wise</b><span>your-payment-email@example.com</span></div>
       <div><small>After paying</small><b>Send the slip on WhatsApp</b><span>+94 75 201 7057</span></div>
     </div>
   </div>
@@ -99,27 +328,81 @@
 <section id="reviews" class="wrap sec">
   <p class="kick">REVIEWS</p>
   <h2>What clients <span class="grad">say</span></h2>
-  <div class="grid rv-row">
-    <article class="card rv-card"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-      <p>&ldquo;I am extremely happy with the graphic design service! The freelancer delivered a creative, elegant, and professional design that perfectly matched my expectations. The color combinations, typography, and overall layout were outstanding. Their creativity and attention to detail made the final result truly impressive. Excellent communication and a smooth delivery experience. Highly recommended for anyone looking for professional graphic design!.&rdquo;</p>
-      <div class="who"><span class="av">A</span><div><b>Myayyash </b><small><i class="fa-solid fa-location-dot"></i> saudi Arabia</small></div></div>
-      <span class="proj">Graphic Design</span></article>
-      <article class="card rv-card"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-      <p>&ldquo;I am very impressed with the video editing work! The final video was creative, engaging, and professionally edited. The transitions, visual effects, music, and timing were perfectly balanced. The freelancer understood my ideas and transformed the footage into an attractive video. The quality exceeded my expectations. I am very satisfied with the service and would definitely recommend it!&rdquo;</p>
-      <div class="who"><span class="av">B</span><div><b>Nitharshan</b><small><i class="fa-solid fa-location-dot"></i> USA</small></div></div>
-      <span class="proj">Video Editing</span></article>
-      <article class="card rv-card"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-      <p>&ldquo;I am extremely happy with the website development service! The freelancer created a modern, responsive, and professional website that perfectly represents my business. The website design is visually appealing, easy to navigate, and works smoothly across different devices. The attention to detail, functionality, and overall user experience were excellent. Communication was smooth, and the final result exceeded my expectations. Highly recommended for website design and development!.&rdquo;</p>
-      <div class="who"><span class="av">C</span><div><b>Priya Dharshini</b><small><i class="fa-solid fa-location-dot"></i> Canada</small></div></div>
-      <span class="proj">Web Development</span></article>
-      <article class="card rv-card"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-      <p>&ldquo;Outstanding UI/UX design experience! The freelancer created a modern, intuitive, and user-friendly interface for our Bus & Train Journey Planner Platform. The design makes it easy for users to explore routes, access travel information, and plan their journeys. The layouts are clean, visually appealing, and well-organized. Their creativity and attention to user experience made this project truly impressive. Highly recommended!&rdquo;</p>
-      <div class="who"><span class="av">D</span><div><b>John Doe</b><small><i class="fa-solid fa-location-dot"></i> UK</small></div></div>
-      <span class="proj">UI/UX Design</span></article>
-      <article class="card rv-card"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-      <p>&ldquo;I am extremely satisfied with the interior design service! The freelancer transformed my ideas into a beautiful, modern, and elegant living space. The space planning, color combinations, furniture arrangements, and 3D visualizations were impressive. Every detail was carefully considered to create a stylish yet comfortable environment. The final design exceeded my expectations. I highly recommend this service for professional interior design!&rdquo;</p>
-      <div class="who"><span class="av">E</span><div><b>Yahya</b><small><i class="fa-solid fa-location-dot"></i> Sri Lanka</small></div></div>
-      <span class="proj">Interior Design</span></article>
+
+  <div class="rvw" id="rvw">
+    <div class="rvw-top">
+      <div class="rvw-sum"><b>5.0</b><span><span class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</span><br>from 5 happy clients</span></div>
+      <div class="rvw-nav">
+        <button type="button" class="rvw-btn" id="rvwPrev" aria-label="Previous review">&larr;</button>
+        <button type="button" class="rvw-btn" id="rvwNext" aria-label="Next review">&rarr;</button>
+      </div>
+    </div>
+
+    <div class="rvw-stage" aria-live="off">
+      <article class="rvw-slide on">
+        <div class="rvw-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="rvw-q">&ldquo;I am extremely happy with the graphic design service! The freelancer delivered a creative, elegant, and professional design that perfectly matched my expectations. The color combinations, typography, and overall layout were outstanding. Their creativity and attention to detail made the final result truly impressive. Excellent communication and a smooth delivery experience. Highly recommended for anyone looking for professional graphic design!&rdquo;</p>
+        <div class="rvw-by"><span class="rvw-av">M</span><div class="rvw-nm"><b>Myayyash</b><small><i class="fa-solid fa-location-dot"></i> Saudi Arabia</small></div><span class="rvw-tag">Graphic Design</span></div>
+      </article>
+
+      <article class="rvw-slide">
+        <div class="rvw-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="rvw-q">&ldquo;I am very impressed with the video editing work! The final video was creative, engaging, and professionally edited. The transitions, visual effects, music, and timing were perfectly balanced. The freelancer understood my ideas and transformed the footage into an attractive video. The quality exceeded my expectations. I am very satisfied with the service and would definitely recommend it!&rdquo;</p>
+        <div class="rvw-by"><span class="rvw-av">N</span><div class="rvw-nm"><b>Nitharshan</b><small><i class="fa-solid fa-location-dot"></i> USA</small></div><span class="rvw-tag">Video Editing</span></div>
+      </article>
+
+      <article class="rvw-slide">
+        <div class="rvw-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="rvw-q">&ldquo;I am extremely happy with the website development service! The freelancer created a modern, responsive, and professional website that perfectly represents my business. The website design is visually appealing, easy to navigate, and works smoothly across different devices. The attention to detail, functionality, and overall user experience were excellent. Communication was smooth, and the final result exceeded my expectations. Highly recommended for website design and development!&rdquo;</p>
+        <div class="rvw-by"><span class="rvw-av">P</span><div class="rvw-nm"><b>Priya Dharshini</b><small><i class="fa-solid fa-location-dot"></i> Canada</small></div><span class="rvw-tag">Web Development</span></div>
+      </article>
+
+      <article class="rvw-slide">
+        <div class="rvw-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="rvw-q">&ldquo;Outstanding UI/UX design experience! The freelancer created a modern, intuitive, and user-friendly interface for our Bus &amp; Train Journey Planner Platform. The design makes it easy for users to explore routes, access travel information, and plan their journeys. The layouts are clean, visually appealing, and well-organized. Their creativity and attention to user experience made this project truly impressive. Highly recommended!&rdquo;</p>
+        <div class="rvw-by"><span class="rvw-av">U</span><div class="rvw-nm"><b>UK Client</b><small><i class="fa-solid fa-location-dot"></i> UK</small></div><span class="rvw-tag">UI/UX Design</span></div>
+      </article>
+
+      <article class="rvw-slide">
+        <div class="rvw-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="rvw-q">&ldquo;I am extremely satisfied with the interior design service! The freelancer transformed my ideas into a beautiful, modern, and elegant living space. The space planning, color combinations, furniture arrangements, and 3D visualizations were impressive. Every detail was carefully considered to create a stylish yet comfortable environment. The final design exceeded my expectations. I highly recommend this service for professional interior design!&rdquo;</p>
+        <div class="rvw-by"><span class="rvw-av">Y</span><div class="rvw-nm"><b>Yahya</b><small><i class="fa-solid fa-location-dot"></i> Sri Lanka</small></div><span class="rvw-tag">Interior Design</span></div>
+      </article>
+    </div>
+
+    <div class="rvw-tabs" role="tablist" aria-label="Choose a review">
+      <button type="button" role="tab" class="rvw-tab on"><span class="rvw-av sm">M</span><span><b>Myayyash</b><small>Graphic Design</small></span></button>
+      <button type="button" role="tab" class="rvw-tab"><span class="rvw-av sm">N</span><span><b>Nitharshan</b><small>Video Editing</small></span></button>
+      <button type="button" role="tab" class="rvw-tab"><span class="rvw-av sm">P</span><span><b>Priya Dharshini</b><small>Web Development</small></span></button>
+      <button type="button" role="tab" class="rvw-tab"><span class="rvw-av sm">U</span><span><b>UK Client</b><small>UI/UX Design</small></span></button>
+      <button type="button" role="tab" class="rvw-tab"><span class="rvw-av sm">Y</span><span><b>Yahya</b><small>Interior Design</small></span></button>
+    </div>
+    <p class="rvw-share"><a class="btn" href="https://wa.me/94752017057?text=Hi%20Ayshsika%2C%20I%20want%20to%20share%20my%20review" target="_blank" rel="noopener">Worked with us? Share your review</a></p>
+  </div>
+</section>
+
+<!-- REFERRAL -->
+<section id="refer" class="wrap sec">
+  <div class="refer" id="referBox" data-pct="10">
+    <div><p class="kick">REFER A FRIEND</p><h2>Share Ayshsika, <span class="grad">save 10%</span></h2>
+      <p>Know someone who needs a logo, website or video? Send them our way. When they order and mention your name, you both get <b>10% off</b> an order.</p></div>
+    <div><input id="refName" placeholder="Your name" autocomplete="name"><a class="btn pri" id="refGo" href="#" target="_blank" rel="noopener" style="display:block;text-align:center">Share on WhatsApp</a>
+      <small>Pick a friend in WhatsApp and send. Offer cannot be combined with other offers.</small></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="wrap sec">
+  <p class="kick">FAQ</p>
+  <h2>Questions? <span class="grad">Answered</span></h2>
+  <div class="faq">
+    <details><summary>How long does a project take?</summary><p>Logos and posters usually take 2 to 4 days. Videos take 3 to 7 days. Websites take 1 to 3 weeks. Interior 3D designs take 1 to 2 weeks. We give you an exact date before we start.</p></details>
+    <details><summary>How many revisions do I get?</summary><p>Every project includes 2 rounds of changes after the preview. Extra changes can be done for a small extra fee.</p></details>
+    <details><summary>How does payment work?</summary><p>You pay 50% advance to confirm the order. We send you a preview. After you approve it, you pay the other 50% and receive your final files. We share bank details on WhatsApp after you place your order.</p></details>
+    <details><summary>What files will I receive?</summary><p>Designs come as PNG, JPG and PDF. Logos also come with a transparent background. Editable source files can be provided on request.</p></details>
+    <details><summary>Do you offer refunds?</summary><p>If we cannot deliver what we agreed, we refund your advance. Once work has started and a preview is delivered, the advance is not refundable. Please read our Terms and Refund Policy for details.</p></details>
+    <details><summary>Can you work with clients outside Sri Lanka?</summary><p>Yes. We have worked with clients in Saudi Arabia, the USA, Canada and the UK. We work online and talk on WhatsApp or email.</p></details>
+    <details><summary>Can I see something before I pay the full amount?</summary><p>Yes. You always get a preview before you pay the remaining 50%. Final files are released after the balance is paid.</p></details>
   </div>
 </section>
 
@@ -160,6 +443,102 @@
 
 </main>
 <script src="services-data.js"></script>
-<script src="script.js"></script>
+<script src="prices.js?v=3"></script>
+<script src="script.js?v=3"></script>
+<script>
+/* Reviews carousel */
+(function(){
+  var root=document.getElementById('rvw'); if(!root) return;
+  var slides=[].slice.call(root.querySelectorAll('.rvw-slide'));
+  var tabs=[].slice.call(root.querySelectorAll('.rvw-tab'));
+  var D=8000, i=0, timer=0, started=0, elapsed=0, paused=false;
+  var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  root.style.setProperty('--d',(D/1000)+'s');
+  if(still) root.classList.add('static');
+
+  function schedule(ms){ clearTimeout(timer); if(still) return; started=Date.now(); timer=setTimeout(function(){go(i+1)},ms); }
+  function go(n){
+    i=(n+slides.length)%slides.length; elapsed=0;
+    slides.forEach(function(s,k){s.classList.toggle('on',k===i)});
+    tabs.forEach(function(t,k){t.classList.toggle('on',k===i); t.setAttribute('aria-selected',k===i)});
+    if(!paused) schedule(D);
+  }
+  function pause(){ if(paused) return; paused=true; root.classList.add('paused'); clearTimeout(timer); elapsed+=Date.now()-started; }
+  function resume(){ if(!paused) return; paused=false; root.classList.remove('paused'); schedule(Math.max(D-elapsed,600)); }
+
+  tabs.forEach(function(t,k){ t.addEventListener('click',function(){go(k)}); });
+  document.getElementById('rvwPrev').addEventListener('click',function(){go(i-1)});
+  document.getElementById('rvwNext').addEventListener('click',function(){go(i+1)});
+  root.addEventListener('mouseenter',pause); root.addEventListener('mouseleave',resume);
+  root.addEventListener('focusin',pause);    root.addEventListener('focusout',resume);
+  document.addEventListener('visibilitychange',function(){ document.hidden?pause():resume(); });
+  root.addEventListener('keydown',function(e){ if(e.key==='ArrowLeft')go(i-1); if(e.key==='ArrowRight')go(i+1); });
+
+  var sx=0;
+  root.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+  root.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>50) go(dx<0?i+1:i-1)},{passive:true});
+
+  go(0);
+})();
+</script>
+<script>
+/* count-up, countdown, top bar position */
+(function(){
+  var hd=document.querySelector('.hd'),tb=document.getElementById('tb');
+  if(hd&&tb&&hd.parentNode)hd.parentNode.insertBefore(tb,hd);
+  var els=[].slice.call(document.querySelectorAll('[data-count]'));
+  function run(el){var n=+el.dataset.count,t0=null;function f(t){t0=t0||t;var k=Math.min((t-t0)/1400,1);el.textContent=Math.round(n*(1-Math.pow(1-k,3)))+(el.dataset.plus?'+':'')+(el.dataset.pct?'%':'');if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){run(x.target);io.unobserve(x.target)}})});els.forEach(function(e){io.observe(e)})}else els.forEach(run);
+})();
+</script>
+<script>
+/* Light snow in the background (auto-off after 5 Jan 2027) */
+(function(){
+  if(Date.now()>new Date('2027-01-05T00:00:00+05:30').getTime())return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var cn=navigator.connection||{};if(innerWidth<700||(navigator.deviceMemory&&navigator.deviceMemory<=2)||cn.saveData||/(^|-)(2g|3g)$/.test(cn.effectiveType||''))return;
+  var c=document.createElement('canvas');
+  c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0';
+  var bg=document.getElementById('fx-bg');
+  if(bg&&bg.nextSibling)document.body.insertBefore(c,bg.nextSibling);else document.body.insertBefore(c,document.body.firstChild);
+  var x=c.getContext('2d'),W,H,F=[],N=innerWidth<700?14:55;
+  function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
+  for(var i=0;i<N;i++)F.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.7,v:Math.random()*.5+.25,d:Math.random()*6,a:Math.random()*.4+.25});
+  (function f(){x.clearRect(0,0,W,H);
+    F.forEach(function(p){p.y+=p.v;p.d+=.008;p.x+=Math.sin(p.d)*.35;
+      if(p.y>H+6){p.y=-6;p.x=Math.random()*W}
+      x.fillStyle='rgba(255,255,255,'+p.a+')';x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fill()});
+    requestAnimationFrame(f)})();
+})();
+</script>
+<script>
+(function(){var b=document.getElementById('referBox');if(!b)return;var n=document.getElementById('refName'),g=document.getElementById('refGo'),pct=b.dataset.pct;
+function u(){var nm=n.value.trim()||'a friend';g.href='https://wa.me/?text='+encodeURIComponent('Hi! I use Ayshsika for design, videos and websites (https://ayshsika.com). Tell them '+nm+' sent you and we both get '+pct+'% off an order.')}
+n.addEventListener('input',u);u()})();
+</script>
+<script src="effects.js?v=4" defer></script>
+<script src="three-d.js?v=3" defer></script>
+<footer class="ay-ft"><div class="wrap">
+  <div class="cols">
+    <div><img src="ayshsika-logo.png" alt="Ayshsika" style="height:96px;width:auto;margin-bottom:8px"><p>A creative studio started in 2023. Brands, websites, videos and interiors made with care.</p></div>
+    <div><h4>Explore</h4><a href="#about">About</a><a href="#services">Services</a><a href="#work">Our work</a><a href="#prices">Prices</a><a href="#faq">FAQ</a></div>
+    <div><h4>More</h4><a href="my-services.html">All work</a><a href="free-tools.html">Free tools</a><a href="blog.html">Blog</a><a href="price-list.html">Price list</a><a href="brief.html">Project brief</a><a href="terms.html">Terms &amp; Refund Policy</a><a href="#contact">Contact</a></div>
+    <div><h4>Contact</h4><a href="https://wa.me/94752017057" target="_blank" rel="noopener">WhatsApp +94 75 201 7057</a><a href="mailto:Ayshsika97@gmail.com">Ayshsika97@gmail.com</a>
+      <div class="soc">
+        <a href="https://www.facebook.com/profile.php?id=61596489359377#" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/ayshsika" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.tiktok.com/@color_nest21" target="_blank" rel="noopener" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        <a href="https://x.com/AyshSika06" target="_blank" rel="noopener" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="https://www.linkedin.com/in/aysh-sika-5a3359442" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="bot"><span>&copy; <span id="ayYear">2026</span> Ayshsika. All rights reserved.</span><span>Sri Lanka</span></div>
+</div></footer>
+<script>(function(){var y=document.getElementById('ayYear');if(y)y.textContent=new Date().getFullYear();
+ document.querySelectorAll('footer:not(.ay-ft)').forEach(function(f){f.remove()});})();</script>
+<script src="analytics.js?v=3" defer></script>
+<script src="features.js?v=3" defer></script>
+<script src="extras.js?v=3" defer></script>
 </body>
 </html>
