@@ -54,11 +54,11 @@
     '@keyframes aytw{0%,100%{transform:scale(.8) rotate(0)}50%{transform:scale(1.2) rotate(25deg)}}',
     '#ay-cur .ring{transform-box:fill-box;transform-origin:center;animation:ayspin 5s linear infinite}@keyframes ayspin{to{transform:rotate(360deg)}}',
     '#ay-cur.hot[data-s=target] .ring{animation-duration:1.5s}',
-    '.ay-rip{position:fixed;z-index:99999;pointer-events:none;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:2px solid var(--c,#8A4DFF);animation:ayrip .6s ease-out forwards}',
-    '@keyframes ayrip{to{transform:scale(6);opacity:0}}',
+    '.ay-rip{position:fixed;z-index:99999;pointer-events:none;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:1.5px solid var(--c,#8A4DFF);animation:ayrip .5s ease-out forwards}',
+    '@keyframes ayrip{to{transform:scale(4);opacity:0}}',
     /* picker */
     '#ay-cs{position:fixed;left:18px;bottom:18px;z-index:76;display:flex;align-items:center;gap:8px}',
-    '#ay-cs .tg{padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--hdr);color:var(--text);font:600 .85rem "Manrope",system-ui,sans-serif;backdrop-filter:blur(10px)}',
+    '#ay-cs .tg{padding:7px 13px;opacity:.85;font-size:.75rem!important;border-radius:999px;border:1px solid var(--line);background:var(--hdr);color:var(--text);font:600 .85rem "Manrope",system-ui,sans-serif;backdrop-filter:blur(10px)}',
     '#ay-cs .tg:hover{border-color:#38C8FF}',
     '#ay-cs .row{display:none;gap:6px;padding:6px;border-radius:999px;border:1px solid var(--line);background:var(--hdr);backdrop-filter:blur(10px)}',
     '#ay-cs.open .row{display:flex}',
@@ -85,7 +85,7 @@
     el.style.setProperty('--c', active.rip);
     try { localStorage.setItem('ay-cursor', cur); } catch (e) {}
     if (window.AYFX && window.AYFX.setMode) window.AYFX.setMode(active.trail);
-    if (label) label.textContent = 'Cursor: ' + active.name;
+    if (label) { label.textContent = 'Cursor'; label.title = 'Cursor: ' + active.name; }
     if (row) [].forEach.call(row.children, function (b) { b.classList.toggle('on', b.dataset.id === cur); });
   }
 
