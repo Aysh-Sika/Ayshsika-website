@@ -10,9 +10,15 @@
    ===================================================== */
 (function () {
   'use strict';
-  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if (document.documentElement.classList.contains('ay-lite')) return;
+  /* If your computer is set to "reduce motion" (Windows: Settings > Accessibility > Visual effects > Animation effects OFF),
+     browsers ask websites to stay still. Set this to false to show the mouse style anyway. */
+  var RESPECT_REDUCED_MOTION = true;
+
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) { console.info('[Ayshsika] mouse style off: touch screen'); return; }
+  if (RESPECT_REDUCED_MOTION && matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    console.info('[Ayshsika] mouse style off: this computer is set to "reduce motion"'); return;
+  }
+  console.info('[Ayshsika] mouse style on');
 
   /* ----- settings: true = on ----- */
   var AURORA = true, RING = true, CARD_GLOW = true, RIPPLE = true;

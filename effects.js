@@ -111,8 +111,8 @@
     setTimeout(removeOld, 800);
     buildBg();
     /* mouse style lives in mouse.js (computers with a mouse only) */
-    if (!fine || reduce || lite) return;
-    var ms = document.createElement('script'); ms.src = 'mouse.js?v=1'; document.body.appendChild(ms);
+    if (!fine) return;
+    var ms = document.createElement('script'); ms.src = 'mouse.js?v=2'; document.body.appendChild(ms);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
