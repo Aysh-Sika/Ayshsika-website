@@ -179,7 +179,7 @@
       <p class="kick">WEB DEVELOPMENT</p>
       <h2>Modern, fast <span class="grad">websites</span></h2>
     </div>
-    <span class="ms-price" data-p="web">Starting from Rs. 3,000</span><!-- PRICE-A INGA MAATHUNGA -->
+    <span class="ms-price" data-p="web">Starting from Rs. 35,000</span><!-- PRICE-A INGA MAATHUNGA -->
   </div>
   <p class="ms-desc">Responsive websites that look great on mobile and computer. Click a card to open the live website.</p>
 
@@ -227,14 +227,18 @@
 
 </main>
 <script>
-/* hide cards whose image/video file is missing */
+/* missing image/video: try the main folder first, then hide the card */
 (function(){function h(n){var f=n.closest('figure');if(f)f.style.display='none'}
-document.querySelectorAll('.ms-card img').forEach(function(i){if(i.complete&&i.naturalWidth===0)h(i)});
-document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&t.closest('.ms-grid'))h(t)},true);})();
+function root(n,attr){var s=n.getAttribute(attr)||'';if(!n.dataset.root&&/^(images|videos)\//.test(s)){n.dataset.root='1';n.setAttribute(attr,s.replace(/^(images|videos)\//,''));return true}return false}
+document.querySelectorAll('.ms-card img').forEach(function(i){if(i.complete&&i.naturalWidth===0&&!root(i,'src'))h(i)});
+document.addEventListener('error',function(e){var t=e.target;if(!t)return;
+ if(t.tagName==='IMG'&&t.closest('.ms-grid')){if(!root(t,'src'))h(t)}
+ else if(t.tagName==='SOURCE'&&t.parentNode&&t.parentNode.tagName==='VIDEO'){if(root(t,'src'))t.parentNode.load()}},true);})();
 </script>
 <script src="services-data.js"></script>
 <script src="prices.js"></script>
 <script src="script.js"></script>
 <script src="analytics.js" defer></script>
+<script src="login.js?v=1" defer></script>
 </body>
 </html>

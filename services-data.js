@@ -14,6 +14,7 @@ window.SERVICES = {
         { n: "Business Card", note: "Front + back", p: 3500 },
         { n: "Flyer / Leaflet", note: "A4 or A5", p: 4500 },
         { n: "Poster / Banner", note: "Any size, print-ready", p: 5000 },
+        { n: "Menu Card Design", note: "Restaurant or cafe menu, print-ready", p: 6000 },
         { n: "Tri-fold Brochure", note: "6 panels", p: 12000 } ] },
       { name: "Branding & Packaging", desc: "A consistent identity everywhere.", items: [
         { n: "Brand Guidelines", note: "Colors, fonts, usage rules", p: 30000 },

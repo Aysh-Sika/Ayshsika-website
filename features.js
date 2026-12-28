@@ -249,7 +249,7 @@
     var Q = [['What do you need?', '\u0b89\u0b99\u0bcd\u0b95\u0bb3\u0bc1\u0b95\u0bcd\u0b95\u0bc1 \u0b8e\u0ba9\u0bcd\u0ba9 \u0bb5\u0bc7\u0ba3\u0bcd\u0b9f\u0bc1\u0bae\u0bcd?'], ['Your budget?', '\u0b89\u0b99\u0bcd\u0b95\u0bb3\u0bcd \u0baa\u0b9f\u0bcd\u0b9c\u0bc6\u0b9f\u0bcd?'], ['When do you need it?', '\u0b8e\u0baa\u0bcd\u0baa\u0bcb\u0ba4\u0bc1 \u0bb5\u0bc7\u0ba3\u0bcd\u0b9f\u0bc1\u0bae\u0bcd?']];
     var S = [-1, -1, -1], step = 0, nm = '';
     /* ESTIMATE RANGES now come from prices.js (edit prices there) */
-    var DEF = [[5000, 15000], [25000, 120000], [3000, 20000], [15000, 80000], [10000, 60000]], PK = ['graphic', 'web', 'video', 'interior', 'uiux'];
+    var DEF = [[1500, 35000], [35000, 250000], [1500, 60000], [8000, 150000], [3500, 45000]], PK = ['graphic', 'web', 'video', 'interior', 'uiux'];
     var EST = PK.map(function (k, i) { var P = window.AY_PRICES; return (P && P[k]) ? [P[k].from, P[k].to] : DEF[i]; });
     function money(n) { return n.toLocaleString('en-US'); }
     function estHtml() {

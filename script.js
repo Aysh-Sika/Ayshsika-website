@@ -175,7 +175,8 @@ function tickSale() {
   if (on !== wasOn) { wasOn = on; paint(); }
   if (!on) { box.hidden = true; return; }
   box.hidden = false;
-  $("#saleTxt").textContent = `Grand opening offer: ${SALE.percent}% off all services`;
+  const endDate = new Date(SALE.until).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Colombo" });
+  $("#saleTxt").textContent = `Grand opening offer: ${SALE.percent}% off all services (until ${endDate})`;
   const ms = new Date(SALE.until) - new Date();
   const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, s = Math.floor(ms / 1e3) % 60;
   $("#saleTime").textContent = `Ends in ${d}d ${h}h ${m}m ${s}s`;

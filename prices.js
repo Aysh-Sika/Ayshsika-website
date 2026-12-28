@@ -12,13 +12,13 @@
    ===================================================== */
 (function () {
   var AUTO = true;
-  var EXCLUDE_GROUPS = [];
+  var EXCLUDE_GROUPS = ['Add-ons', 'Hosting & Maintenance'];   // add-ons are not counted in the 'From' price
 
   window.AY_PRICES = {
     graphic:  { from: 1500, to: 35000 },
     interior: { from: 8000, to: 150000 },
     video:    { from: 1500, to: 60000 },
-    web:      { from: 3000, to: 250000 },
+    web:      { from: 35000, to: 250000 },
     uiux:     { from: 3500, to: 45000 }
   };
 
