@@ -110,9 +110,11 @@
     removeOld();
     setTimeout(removeOld, 800);
     buildBg();
-    /* mouse style lives in mouse.js (computers with a mouse only) */
     if (!fine) return;
-    var ms = document.createElement('script'); ms.src = 'mouse.js?v=2'; document.body.appendChild(ms);
+    /* the full mouse animation set: trails + 5 animated pointers */
+    var fx = document.createElement('script'); fx.src = 'mouse-fx.js?v=1';
+    fx.onload = function () { var cs = document.createElement('script'); cs.src = 'cursors.js?v=7'; document.body.appendChild(cs); };
+    document.body.appendChild(fx);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

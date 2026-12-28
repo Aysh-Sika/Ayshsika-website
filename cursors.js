@@ -102,6 +102,14 @@
       row.appendChild(b);
     });
     label.onclick = function () { box.classList.toggle('open'); };
+    try {
+      if (!localStorage.getItem('ay-cursor-hint')) setTimeout(function () {
+        var h = document.createElement('div'); h.id = 'ay-hint'; h.textContent = 'Try 5 different mouse pointers';
+        h.style.cssText = 'position:fixed;left:18px;bottom:64px;z-index:77;padding:9px 14px;border-radius:12px;background:linear-gradient(90deg,#3FB6F2,#8A4DFF 60%,#C23DEB);color:#fff;font:700 .8rem Manrope,system-ui,sans-serif;box-shadow:0 10px 24px rgba(138,77,255,.45)';
+        document.body.appendChild(h); localStorage.setItem('ay-cursor-hint', '1');
+        setTimeout(function () { h.remove(); }, 7000); label.addEventListener('click', function () { h.remove(); });
+      }, 4500);
+    } catch (e) {}
   }
 
   /* ---------- movement ---------- */
