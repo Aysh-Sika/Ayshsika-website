@@ -8,7 +8,7 @@ const LOGO = "ayshsika-logo.png";      // logo file name
 const ADVANCE = 50;                    // advance payment percentage
 const SOCIAL = { facebook: "", instagram: "", tiktok: "", youtube: "", linkedin: "" };  // paste your page links between the quotes
 const RATE = 300;                      // 1 USD = how many LKR
-const SALE = { on: true, percent: 20, from: "2026-12-15T00:00:00+05:30", until: "2026-12-31T23:59:59+05:30" };   // offer shows only between "from" and "until" (Sri Lanka time)
+const SALE = { on: true, label: "New Year Offer", percent: 20, from: "2026-12-15T00:00:00+05:30", until: "2026-12-31T23:59:59+05:30" };   // offer shows only between "from" and "until" (Sri Lanka time)
 const NAV  = [["Home","index.html"],["About","index.html#about"],["Services","services.html"],["Contact","index.html#contact"]];
 /* ------------------------------------------ */
 
@@ -176,7 +176,7 @@ function tickSale() {
   if (!on) { box.hidden = true; return; }
   box.hidden = false;
   const endDate = new Date(SALE.until).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Colombo" });
-  $("#saleTxt").textContent = `Grand opening offer: ${SALE.percent}% off all services (until ${endDate})`;
+  $("#saleTxt").textContent = `${SALE.label || "Special offer"}: ${SALE.percent}% off all services (until ${endDate})`;
   const ms = new Date(SALE.until) - new Date();
   const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, s = Math.floor(ms / 1e3) % 60;
   $("#saleTime").textContent = `Ends in ${d}d ${h}h ${m}m ${s}s`;
